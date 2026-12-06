@@ -1,0 +1,79 @@
+{
+  "market_data_kind": "synthetic",
+  "bonds": [
+    {
+      "id": "SYN-ZERO-NEG",
+      "bond_type": "zero_coupon",
+      "face_value": "1000",
+      "issue_date": "2024-02-29",
+      "maturity_date": "2028-02-29",
+      "frequency": 1,
+      "day_count": "ACT/ACT ISDA",
+      "market": {
+        "settlement_date": "2026-02-27",
+        "observed_dirty_price": "1018.30"
+      }
+    },
+    {
+      "id": "SYN-BULLET-EOM",
+      "bond_type": "fixed_rate_bullet",
+      "face_value": "1000",
+      "issue_date": "2025-03-12",
+      "maturity_date": "2030-08-31",
+      "coupon_rate": "0.073",
+      "frequency": 2,
+      "day_count": "30/360 US",
+      "end_of_month": true,
+      "business_day": "modified_following",
+      "holidays": ["2025-08-29"],
+      "market": {
+        "settlement_date": "2025-08-28",
+        "yield": "0.075",
+        "observed_clean_price": "991.25",
+        "demand_observations": [
+          {"price": "980", "quantity": "12500"},
+          {"price": "1000", "quantity": "10500"}
+        ]
+      }
+    },
+    {
+      "id": "SYN-AMORT-STUB",
+      "bond_type": "amortizing",
+      "face_value": "10000",
+      "issue_date": "2024-10-10",
+      "first_coupon_date": "2025-03-31",
+      "penultimate_coupon_date": "2026-12-31",
+      "maturity_date": "2027-02-08",
+      "coupon_rate": "0.085",
+      "frequency": 4,
+      "day_count": "ACT/360",
+      "end_of_month": true,
+      "business_day": "following",
+      "holidays": ["2025-03-31"],
+      "amortization": [
+        {"date": "2025-03-31", "principal": "1250"},
+        {"date": "2025-12-31", "principal": "2500"},
+        {"date": "2026-12-31", "principal": "3000"}
+      ],
+      "market": {
+        "settlement_date": "2025-03-31",
+        "yield": "0.091"
+      }
+    },
+    {
+      "id": "SYN-MONTHLY",
+      "bond_type": "fixed_rate_bullet",
+      "face_value": "500",
+      "issue_date": "2025-01-30",
+      "maturity_date": "2026-11-30",
+      "coupon_rate": "0.058",
+      "frequency": 12,
+      "day_count": "30/360 European",
+      "business_day": "following",
+      "market": {
+        "settlement_date": "2025-03-17",
+        "observed_clean_price": "502.14"
+      }
+    }
+  ]
+}

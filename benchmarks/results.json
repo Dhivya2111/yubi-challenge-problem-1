@@ -1,0 +1,342 @@
+{
+  "measured_at": "2026-12-06T12:37:27+05:30",
+  "environment": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus": 16,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.11",
+    "numpy": "2.2.6"
+  },
+  "method": {
+    "data": "deterministic synthetic mixed portfolio",
+    "scenario_cycle": 997,
+    "warmups_per_phase": 2,
+    "timed_repeats_per_phase": 11,
+    "timer": "perf_counter_ns",
+    "phase_order": "interleaved with rotation on each repetition",
+    "stage_breakdown": "timestamps within the NumPy end-to-end call",
+    "p99": "inclusive linear percentile of sample batch latencies",
+    "kernel": "prepared full-position dirty, clean and accrued amounts",
+    "end_to_end": "schedule and settlement preparation through price return",
+    "excluded": "JSON I/O, YTM inversion and risk analytics",
+    "relative_error_min_abs_price": 0.01
+  },
+  "workloads": [
+    {
+      "bonds": 1000,
+      "eligible_cash_flows": 14142,
+      "timing": {
+        "decimal_kernel": {
+          "p50_ms": 398.2804,
+          "p99_ms": 483.08259999999996,
+          "bonds_per_second_at_p50": 2510.7939029889494,
+          "samples_ms": [
+            457.4263,
+            485.9333,
+            411.226,
+            398.2804,
+            423.4015,
+            412.2519,
+            330.6822,
+            272.0322,
+            251.7905,
+            244.1707,
+            275.9826
+          ]
+        },
+        "numpy_kernel": {
+          "p50_ms": 1.2246,
+          "p99_ms": 1.8985400000000001,
+          "bonds_per_second_at_p50": 816593.1732810715,
+          "samples_ms": [
+            1.1682,
+            1.6442,
+            1.1529,
+            1.3516,
+            1.9268,
+            1.3496,
+            0.9656,
+            1.1744,
+            1.2246,
+            1.2454,
+            0.8618
+          ]
+        },
+        "decimal_end_to_end": {
+          "p50_ms": 487.6781,
+          "p99_ms": 638.09113,
+          "bonds_per_second_at_p50": 2050.5329232540894,
+          "samples_ms": [
+            516.415,
+            649.5915,
+            487.6781,
+            534.5878,
+            502.4085,
+            510.1728,
+            368.4569,
+            327.4073,
+            325.2993,
+            338.0707,
+            359.6155
+          ]
+        },
+        "numpy_end_to_end": {
+          "p50_ms": 158.1444,
+          "p99_ms": 217.1211,
+          "bonds_per_second_at_p50": 6323.334876227043,
+          "samples_ms": [
+            182.9906,
+            220.3955,
+            187.6515,
+            158.1444,
+            169.2288,
+            165.5312,
+            128.029,
+            120.7069,
+            122.4635,
+            115.6079,
+            144.5943
+          ]
+        }
+      },
+      "numpy_end_to_end_breakdown": {
+        "schedule_preparation": {
+          "p50_ms": 101.4706,
+          "p99_ms": 129.72043999999997,
+          "bonds_per_second_at_p50": 9855.07132115115,
+          "samples_ms": [
+            120.4836,
+            125.6951,
+            130.1677,
+            101.4706,
+            111.9316,
+            106.6443,
+            79.3713,
+            79.1062,
+            80.7047,
+            75.6998,
+            97.822
+          ],
+          "median_fraction_of_total": 0.6553577301711833
+        },
+        "array_packing": {
+          "p50_ms": 53.6444,
+          "p99_ms": 88.36003999999998,
+          "bonds_per_second_at_p50": 18641.274764933525,
+          "samples_ms": [
+            59.0303,
+            91.6189,
+            54.3292,
+            53.6444,
+            54.2811,
+            55.7577,
+            45.6644,
+            38.5092,
+            39.568,
+            37.3515,
+            43.9079
+          ],
+          "median_fraction_of_total": 0.3230877820633365
+        },
+        "price_calculation": {
+          "p50_ms": 1.0578,
+          "p99_ms": 1.19103,
+          "bonds_per_second_at_p50": 945358.2907922101,
+          "samples_ms": [
+            1.1328,
+            1.1273,
+            1.0578,
+            1.1094,
+            1.0513,
+            1.1975,
+            0.7434,
+            1.1294,
+            0.6983,
+            0.7364,
+            0.834
+          ],
+          "median_fraction_of_total": 0.00619048191546451
+        }
+      },
+      "numpy_p50_speedup": {
+        "kernel": 325.23305569165444,
+        "end_to_end": 3.0837519381021394
+      },
+      "parity": {
+        "dirty_price": {
+          "max_absolute_currency_units": 4.668145469208815e-13,
+          "max_relative": 3.2934022807342363e-16,
+          "relative_rows": 1000
+        },
+        "clean_price": {
+          "max_absolute_currency_units": 4.486246528854229e-13,
+          "max_relative": 3.8280227001005523e-16,
+          "relative_rows": 1000
+        },
+        "accrued_interest": {
+          "max_absolute_currency_units": 6.1390892369672655e-15,
+          "max_relative": 1.1002409994287265e-16,
+          "relative_rows": 606
+        }
+      }
+    },
+    {
+      "bonds": 10000,
+      "eligible_cash_flows": 141526,
+      "timing": {
+        "decimal_kernel": {
+          "p50_ms": 4085.3172,
+          "p99_ms": 11577.1416,
+          "bonds_per_second_at_p50": 2447.790345386155,
+          "samples_ms": [
+            4270.4973,
+            4311.4803,
+            12384.4373,
+            4012.6628,
+            4055.6832,
+            4128.1802,
+            4085.3172,
+            4146.2766,
+            4066.0683,
+            4073.3502,
+            4016.2028
+          ]
+        },
+        "numpy_kernel": {
+          "p50_ms": 10.8908,
+          "p99_ms": 17.543629999999997,
+          "bonds_per_second_at_p50": 918206.1923825614,
+          "samples_ms": [
+            13.2271,
+            9.2161,
+            11.1037,
+            13.3697,
+            9.6603,
+            18.0074,
+            12.164,
+            10.1112,
+            10.8908,
+            9.4915,
+            9.0621
+          ]
+        },
+        "decimal_end_to_end": {
+          "p50_ms": 5643.0262,
+          "p99_ms": 9841.192720000001,
+          "bonds_per_second_at_p50": 1772.0988075511682,
+          "samples_ms": [
+            7327.5091,
+            10120.4909,
+            5942.736,
+            5841.8531,
+            5700.3927,
+            5643.0262,
+            5409.6011,
+            5576.1731,
+            5573.4471,
+            5529.4605,
+            5223.6306
+          ]
+        },
+        "numpy_end_to_end": {
+          "p50_ms": 2055.3938,
+          "p99_ms": 2210.05299,
+          "bonds_per_second_at_p50": 4865.247720412507,
+          "samples_ms": [
+            1987.4603,
+            2111.1635,
+            2213.9191,
+            2175.258,
+            2093.8182,
+            2023.2385,
+            2034.6819,
+            2099.5891,
+            2055.3938,
+            1980.1025,
+            1979.0967
+          ]
+        }
+      },
+      "numpy_end_to_end_breakdown": {
+        "schedule_preparation": {
+          "p50_ms": 1380.6155,
+          "p99_ms": 1512.72185,
+          "bonds_per_second_at_p50": 7243.146263387597,
+          "samples_ms": [
+            1331.8372,
+            1399.7251,
+            1517.1728,
+            1472.6633,
+            1380.6155,
+            1381.0653,
+            1352.1564,
+            1411.3222,
+            1369.4254,
+            1312.1711,
+            1340.5239
+          ],
+          "median_fraction_of_total": 0.6701201528402857
+        },
+        "array_packing": {
+          "p50_ms": 648.4281,
+          "p99_ms": 678.35414,
+          "bonds_per_second_at_p50": 15421.910308945588,
+          "samples_ms": [
+            617.2982,
+            675.5258,
+            669.4659,
+            663.9905,
+            678.6684,
+            612.7987,
+            651.8752,
+            648.0489,
+            648.4281,
+            639.5048,
+            610.3722
+          ],
+          "median_fraction_of_total": 0.3105964934242963
+        },
+        "price_calculation": {
+          "p50_ms": 10.0534,
+          "p99_ms": 13.820699999999999,
+          "bonds_per_second_at_p50": 994688.3641355163,
+          "samples_ms": [
+            10.0534,
+            11.6535,
+            8.5959,
+            13.386,
+            8.4094,
+            10.5457,
+            8.7243,
+            13.869,
+            12.1778,
+            9.5204,
+            9.1617
+          ],
+          "median_fraction_of_total": 0.005058415506463198
+        }
+      },
+      "numpy_p50_speedup": {
+        "kernel": 375.1163550886987,
+        "end_to_end": 2.7454720355778055
+      },
+      "parity": {
+        "dirty_price": {
+          "max_absolute_currency_units": 4.668145469208815e-13,
+          "max_relative": 3.2934022807342363e-16,
+          "relative_rows": 10000
+        },
+        "clean_price": {
+          "max_absolute_currency_units": 4.486246528854229e-13,
+          "max_relative": 3.8280227001005523e-16,
+          "relative_rows": 10000
+        },
+        "accrued_interest": {
+          "max_absolute_currency_units": 6.1390892369672655e-15,
+          "max_relative": 1.1002409994287265e-16,
+          "relative_rows": 6058
+        }
+      }
+    }
+  ]
+}
